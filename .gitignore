@@ -1,0 +1,55 @@
+# Python caches & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# OS & Office temp lock files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+~$*.xlsx
+
+# Final report deliverables, internal handoff docs & helper scripts (kept local, not tracked in Git)
+outputs/report/
+docs/
+team_work/README.md
+team_work/*/TASK_BRIEF.md
+scripts/build_report_docx.py
+scripts/generate_team_packages.py
+Python数据分析与应用-*.docx
+
+# Large data snapshots & binary DBs (hosted on Cloudflare R2; regenerated via crawler/ETL)
+data/raw/*.jsonl
+data/raw/*.json
+data/raw/*.csv
+data/raw/*.parquet
+data/database/*.db
+data/database/*.db-wal
+data/database/*.db-shm
+data/processed/*.csv
+data/processed/*.parquet
+web/data/
+logs/*.log
+
+# Keep sample & summary artifacts if small, or manage explicitly
+!data/raw/.gitkeep
+!data/database/.gitkeep
+!data/processed/.gitkeep
+!data/filtered/.gitkeep
+!data/results/.gitkeep
+!outputs/figures_pub/.gitkeep
+!outputs/figures_interactive/.gitkeep
+
+# Secrets & local env
+.env
+.env.local
+*.pem

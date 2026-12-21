@@ -1,0 +1,8 @@
+{
+  "n_brands_tested": 40,
+  "median_multiplier": 2.04,
+  "mean_multiplier": 4.72,
+  "pct_brands_positive_lift": 90.0,
+  "wilcoxon_stat": 779.0,
+  "wilcoxon_p_value": 9.0549e-09
+}

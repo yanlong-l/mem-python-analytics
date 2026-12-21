@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国乘用车市场时空演变与价格战实证平台 | BUAA MEM</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"
+          onerror="this.onerror=null;this.src='https://registry.npmmirror.com/echarts/5.5.1/files/dist/echarts.min.js'"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #005f99;
+      --emerald: #009e73;
+      --amber: #e69f00;
+      --crimson: #dc2626;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(125deg, #0b192c 0%, #0f2e4d 58%, #0c4a42 100%);
+      color: #fff;
+      padding: 24px 28px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .header-title h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .header-title p { font-size: 13px; color: #cbd5e1; }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .pill {
+      font-size: 12px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+    .container { max-width: 1380px; margin: 0 auto; padding: 20px 24px 56px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    }
+    .kpi-card .label { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+    .kpi-card .val { font-size: 24px; font-weight: 800; color: var(--text); }
+    .kpi-card .delta { font-size: 12px; margin-top: 4px; color: var(--emerald); font-weight: 600; }
+    .kpi-card .delta.warn { color: var(--crimson); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #f1f5f9; color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    }
+    .card h2 { font-size: 16.5px; margin-bottom: 6px; color: var(--text); }
+    .card .desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; }
+    .chart-box { width: 100%; height: 420px; }
+    .chart-box.tall { height: 500px; }
+    .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .insight {
+      border-left: 4px solid var(--emerald);
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+    }
+    .insight.red { border-left-color: var(--crimson); }
+    .insight.blue { border-left-color: var(--primary); }
+    .insight.amber { border-left-color: var(--amber); }
+    .insight h3 { font-size: 14px; margin-bottom: 6px; }
+    .insight p { font-size: 12.8px; color: #334155; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    input[type="text"], select, input[type="number"] {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #059669; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; font-weight: 700; color: #334155; position: sticky; top: 0; }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover { background: #ecfdf5; }
+    .table-wrap { max-height: 440px; overflow: auto; border: 1px solid #e2e8f0; border-radius: 10px; }
+    .badge-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .badge-tag.nev { background: #d1fae5; color: #065f46; }
+    .badge-tag.ice { background: #e0f2fe; color: #075985; }
+    .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; }
+    .fig-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .fig-card img { width: 100%; display: block; cursor: zoom-in; background: #fff; }
+    .fig-card .fig-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .dl-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; }
+    .dl-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .dl-item strong { display: block; font-size: 13.5px; color: var(--text); }
+    .dl-item span { font-size: 12px; color: var(--muted); }
+    .dl-link {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-body {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 880px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 22px 24px;
+    }
+    .loading { text-align: center; padding: 80px 20px; font-size: 15px; color: var(--muted); }
+    @media (max-width: 720px) {
+      .grid-2, .fig-grid { grid-template-columns: 1fr; }
+      .chart-box { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>🚗 中国乘用车市场时空演变、价格战与本土主场效应实证分析平台</h1>
+        <p>北航工程管理（MEM）《Python数据分析与应用》课程大作业 · 三源异构（懂车帝 × Open-Meteo 气象 × 车质网车系树）· Peewee ORM + Cloudflare R2</p>
+      </div>
+      <div class="header-actions">
+        <span class="pill">🔒 密钥鉴权已通过</span>
+        <button class="btn-ghost" id="logoutBtn">退出会话</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="loadingBox" class="loading">正在从 Cloudflare R2 加载 18.1 万行分析引擎数据包...</div>
+    <div id="appRoot" style="display:none;">
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="tab-overview">📈 1. 37月大盘与季节律</button>
+        <button class="tab-btn" data-tab="tab-spatial">🗺️ 2. 80城气候/能级/主场溢价</button>
+        <button class="tab-btn" data-tab="tab-series">🔍 3. 518款车系筛选与走势诊断</button>
+        <button class="tab-btn" data-tab="tab-models">🎯 4. 流量漏斗与K-Means四象限</button>
+        <button class="tab-btn" data-tab="tab-figures">🖼️ 5. 10幅300DPI发表级图与检验</button>
+        <button class="tab-btn" data-tab="tab-r2">💾 6. R2大数据与审计资料下载</button>
+      </nav>
+
+      <!-- Tab 1 -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="card">
+          <h2>核心实证发现速览（4 大管理科学结论）</h2>
+          <p class="desc">基于 2023-10 至 2026-10 连续 37 个月全国 6,543.7 万辆零售样本与 80 城空间面板的严格非参数检验与多元回归</p>
+          <div class="insight-grid" id="insightGrid"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h2>37 个月零售销量、新能源渗透率与自主/合资剪刀差</h2>
+            <p class="desc">悬停查看每月精确销量与份额；可拖动底部滑块缩放时间区间</p>
+            <div id="chartMacro" class="chart-box"></div>
+          </div>
+          <div class="card">
+            <h2>1~12 月中国车市季节性销量指数与新能源渗透波动</h2>
+            <p class="desc">各年月均=100：清晰呈现 2 月春节深谷（65）与 12 月年底冲量高峰（122）</p>
+            <div id="chartSeason" class="chart-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2 -->
+      <section id="tab-spatial" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>80 城 Open-Meteo 实测冬季气温 vs 能源渗透率互动散点</h2>
+            <div class="controls">
+              <label style="font-size:13px;font-weight:600;">切换纵轴指标：</label>
+              <select id="cityMetricSelect">
+                <option value="bev_share_pct">纯电动(BEV)销量占比 (%)</option>
+                <option value="phev_reev_in_nev_pct">插混+增程占新能源内部比重 (%)</option>
+                <option value="nev_penetration_pct">新能源总渗透率 (%)</option>
+                <option value="sales_weighted_price">销量加权购车均价 (万元)</option>
+                <option value="avg_discount_pct">当地平均终端折扣率 (%)</option>
+              </select>
+            </div>
+            <div id="chartCityScatter" class="chart-box"></div>
+          </div>
+          <div class="card">
+            <h2>一线 → 四五线下沉市场：渗透率拉平 vs 8.2 万购车均价阶梯</h2>
+            <p class="desc">80 城覆盖 4 一线 / 15 新一线 / 26 二线 / 21 三线 / 14 四五线城市</p>
+            <div id="chartTierLadder" class="chart-box"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h2>中国车企“本土制造主场溢价效应（Home-Bias）”TOP 15</h2>
+            <p class="desc">40 品牌中 90.0% 呈正溢价，中位 2.04 倍（Wilcoxon p = 9.05e-09）</p>
+            <div id="chartHomeBias" class="chart-box tall"></div>
+          </div>
+          <div class="card">
+            <h2>80 城实时透视：查询任意城市热销 TOP 12 与当地终端折扣</h2>
+            <div class="controls">
+              <select id="cityPicker"></select>
+              <span id="cityMetaSummary" style="font-size:12.5px;color:#334155;"></span>
+            </div>
+            <div class="table-wrap" style="max-height:430px;">
+              <table id="cityTopTable">
+                <thead><tr><th>排名</th><th>品牌</th><th>车系</th><th>能源</th><th>本地销量</th><th>指导价</th><th>终端价</th><th>折扣%</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3 -->
+      <section id="tab-series" class="tab-panel">
+        <div class="card">
+          <h2>518 款主流车系实时多条件筛选、价格战诊断与一键 CSV 导出</h2>
+          <p class="desc">提示：点击表格中<strong>任意一款车型</strong>，即可弹出其 37 个月全国零售销量动态走势图！</p>
+          <div class="controls">
+            <input type="text" id="qSearch" placeholder="搜索品牌或车系（如 小米SU7、Model Y、奥迪A4L）" style="min-width:250px;" />
+            <select id="qOrigin"><option value="">全部品牌属性</option><option>自主</option><option>合资</option><option>外资独资</option><option>进口</option></select>
+            <select id="qEnergy"><option value="">全部能源路线</option><option>纯电动</option><option>插电混动</option><option>增程式</option><option>油电混动</option><option>传统燃油</option></select>
+            <select id="qTier"><option value="">全部价格带</option><option>10万以下(经济型)</option><option>10-20万(主流家用)</option><option>20-35万(中高端)</option><option>35万以上(豪华型)</option></select>
+            <select id="qCluster"><option value="">全部K-Means象限</option><option>Q1·国民走量标杆爆款群</option><option>Q2·中高端溢价稳价群</option><option>Q3·以价换量深折防守群</option><option>Q4·经济长尾细分观察群</option></select>
+            <input type="number" id="qMinDisc" placeholder="最低折扣%" min="0" max="45" style="width:110px;" />
+            <button class="btn-primary" id="exportCsvBtn">📥 导出当前筛选 CSV</button>
+          </div>
+          <div id="filterStatsBar" style="font-size:13px;color:#334155;margin-bottom:10px;font-weight:600;"></div>
+          <div class="table-wrap">
+            <table id="seriesTable">
+              <thead>
+                <tr><th>品牌</th><th>车系</th><th>属性</th><th>能源</th><th>均价(万)</th><th>3年销量</th><th>80城折扣%</th><th>日均关注</th><th>转化指数</th><th>评分</th><th>K-Means象限</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4 -->
+      <section id="tab-models" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>线上日均关注度 → 月均零售销量转化漏斗</h2>
+            <p class="desc">双对数弹性 3.88（r = 0.64, p &lt; 0.001）；悬停查看高热低转化“网红车”与走量爆款</p>
+            <div id="chartFunnel" class="chart-box tall"></div>
+          </div>
+          <div class="card">
+            <h2>K-Means (k=4) 市场竞争四象限 PCA 投影</h2>
+            <p class="desc">PCA 二维解释方差 71.6%（42.6% + 29.0%），四大群体结构均衡</p>
+            <div id="chartPca" class="chart-box tall"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>四大 K-Means 竞争群体质心特征汇总表</h2>
+          <div class="table-wrap">
+            <table id="clusterTable">
+              <thead><tr><th>竞争群体象限</th><th>车系数(款)</th><th>中位3年销量</th><th>中位指导价(万)</th><th>中位终端折扣(%)</th><th>中位日均关注</th><th>中位竞争力评分</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 5 -->
+      <section id="tab-figures" class="tab-panel">
+        <div class="card">
+          <h2>8 项非参数管理科学假设检验汇总表（Mann-Whitney U / Kruskal-Wallis / Spearman）</h2>
+          <div class="table-wrap">
+            <table id="hypTable">
+              <thead><tr><th>假设检验名称</th><th>方法</th><th>组A / 变量X</th><th>组B / 变量Y</th><th>统计量</th><th>p 值</th><th>效应量</th><th>显著性</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>80 城多元线性回归（OLS）核心驱动力结果</h2>
+          <div class="insight-grid" id="olsGrid"></div>
+        </div>
+        <div class="card">
+          <h2>10 幅 300 DPI 发表级 Matplotlib 静态图表画廊（点击放大 / 下载原图）</h2>
+          <p class="desc">全部原图经由受鉴权保护的 Cloudflare R2 实时流式输出，覆盖要求中全部 7 类图型</p>
+          <div class="fig-grid" id="figGrid"></div>
+        </div>
+      </section>
+
+      <!-- Tab 6 -->
+      <section id="tab-r2" class="tab-panel">
+        <div class="card">
+          <h2>Cloudflare R2 大数据与审计资料下载中心（受密钥鉴权保护）</h2>
+          <p class="desc">全部清洗/筛选 CSV、18.1 万行完整 Peewee SQLite 关系数据库及人工抽样审计 Excel 均可直接下载复现</p>
+          <div class="dl-list" id="r2List"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 单车型走势弹窗 -->
+  <div class="modal" id="seriesModal">
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 id="modalTitle" style="font-size:18px;"></h2>
+        <button class="btn-primary" style="background:#475569;" id="closeModalBtn">关闭</button>
+      </div>
+      <div id="modalMeta" style="font-size:13px;color:#475569;margin-bottom:12px;"></div>
+      <div id="modalChart" style="width:100%;height:380px;"></div>
+    </div>
+  </div>
+
+  <!-- 图表放大 Lightbox -->
+  <div class="modal" id="imgModal">
+    <div class="modal-body" style="max-width:1180px;text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="imgModalTitle"></strong>
+        <button class="btn-primary" style="background:#475569;" id="closeImgModalBtn">关闭</button>
+      </div>
+      <img id="imgModalEl" src="" style="width:100%;border-radius:8px;" />
+    </div>
+  </div>
+
+  <script>
+    let DATA = null;
+    let CITY_TOP = null;
+    let SERIES_TS = null;
+    let CURRENT_FILTERED = [];
+    const CHARTS = {};
+
+    const CLIMATE_COLORS = { "严寒区": "#2563eb", "寒冷区": "#0284c7", "温和区": "#10b981", "温暖区": "#f59e0b" };
+    const CLUSTER_COLORS = {
+      "Q1·国民走量标杆爆款群": "#009e73",
+      "Q2·中高端溢价稳价群": "#0072b2",
+      "Q3·以价换量深折防守群": "#d55e00",
+      "Q4·经济长尾细分观察群": "#64748b",
+    };
+
+    function initChart(id) {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      if (CHARTS[id]) CHARTS[id].dispose();
+      CHARTS[id] = echarts.init(el);
+      return CHARTS[id];
+    }
+
+    window.addEventListener("resize", () => {
+      Object.values(CHARTS).forEach((c) => c && c.resize());
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/auth/logout", { method: "POST" });
+      window.location.href = "/login";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        setTimeout(() => Object.values(CHARTS).forEach((c) => c && c.resize()), 60);
+      });
+    });
+
+    async function boot() {
+      try {
+        const [dRes, cRes, tRes] = await Promise.all([
+          fetch("/api/data/dashboard"),
+          fetch("/api/data/city-top"),
+          fetch("/api/data/series-ts"),
+        ]);
+        if (dRes.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
+        DATA = await dRes.json();
+        CITY_TOP = await cRes.json();
+        SERIES_TS = await tRes.json();
+
+        document.getElementById("loadingBox").style.display = "none";
+        document.getElementById("appRoot").style.display = "block";
+
+        renderKPIs();
+        renderOverviewCharts();
+        renderSpatialCharts();
+        renderSeriesExplorer();
+        renderModelCharts();
+        renderFiguresAndTests();
+        renderR2Downloads();
+      } catch (err) {
+        document.getElementById("loadingBox").textContent = "数据加载失败：" + err.message;
+      }
+    }
+
+    function renderKPIs() {
+      const m0 = DATA.monthly_macro[0];
+      const m1 = DATA.monthly_macro[DATA.monthly_macro.length - 1];
+      const hb = DATA.home_bias_summary;
+      const totalRows = Object.values(DATA.overview.orm_table_counts || {}).reduce((a, b) => a + b, 0);
+      const jvIce = DATA.origin_energy.find((x) => x.origin_type === "合资" && x.energy_macro === "传统燃油");
+      const domNev = DATA.origin_energy.find((x) => x.origin_type === "自主" && x.energy_macro === "新能源");
+
+      const cards = [
+        { label: "Peewee 三源规范化库总记录", val: totalRows.toLocaleString() + " 行", delta: "懂车帝 + Open-Meteo + 车质网" },
+        { label: `最新新能源渗透率 (${m1.year_month})`, val: m1.nev_penetration_pct.toFixed(2) + "%", delta: `3年跃升 +${(m1.nev_penetration_pct - m0.nev_penetration_pct).toFixed(1)} pp` },
+        { label: `最新自主品牌份额 (${m1.year_month})`, val: m1.domestic_share_pct.toFixed(2) + "%", delta: `合资降至 ${m1.jv_share_pct.toFixed(2)}%` },
+        { label: "本土制造主场溢价（40品牌）", val: hb.median_multiplier.toFixed(2) + "x", delta: `${hb.pct_brands_positive_lift}% 品牌正溢价 (p=9.1e-9)` },
+        { label: "合资燃油 vs 自主新能源中位折扣", val: `${jvIce.median_discount_pct.toFixed(1)}% vs ${domNev.median_discount_pct.toFixed(1)}%`, delta: "Mann-Whitney p < 10^-20", warn: true },
+      ];
+      document.getElementById("kpiGrid").innerHTML = cards.map((c) => `
+        <div class="kpi-card">
+          <div class="label">${c.label}</div>
+          <div class="val">${c.val}</div>
+          <div class="delta ${c.warn ? "warn" : ""}">${c.delta}</div>
+        </div>
+      `).join("");
+
+      const insights = [
+        { cls: "", title: "发现 1 · 历史性结构反转与马太效应", text: `37 个月间新能源渗透率由 ${m0.nev_penetration_pct}% 飙升至 ${m1.nev_penetration_pct}%，自主品牌份额达 ${m1.domestic_share_pct}%；车系销量基尼系数升至 ${m1.series_sales_gini}，尾部加速出清。` },
+        { cls: "blue", title: "发现 2 · 严寒气候下的技术路线替代", text: "80 城实测气温证实：严寒区纯电占比骤降至 23.0%，但插混+增程占新能源内部高达 60.3%（Cliff's Δ = +1.00, p = 2.25e-6），1月均温每升 1℃ 纯电占比 +0.82 pp。" },
+        { cls: "red", title: "发现 3 · 价格战“明价不动、暗折崩盘”", text: `合资传统燃油中位终端折扣高达 ${jvIce.median_discount_pct}%（沃尔沃/奥迪/凯迪拉克部分车型达 37%~40%），而自主新能源直营稳价中位仅 ${domNev.median_discount_pct}%（p < 10^-20）。` },
+        { cls: "amber", title: "发现 4 · 本土主场溢价 & 下沉均价阶梯", text: "90% 基地品牌享主场溢价（柳州五菱 44.0%、长春红旗 15.4%、盐城起亚 55.5x）；四五线新能源渗透率达 66.3%，但加权均价仅 14.7 万（较一线低 8.2 万）。" },
+      ];
+      document.getElementById("insightGrid").innerHTML = insights.map((i) => `
+        <div class="insight ${i.cls}"><h3>${i.title}</h3><p>${i.text}</p></div>
+      `).join("");
+    }
+
+    function renderOverviewCharts() {
+      const mm = DATA.monthly_macro;
+      const c1 = initChart("chartMacro");
+      c1.setOption({
+        tooltip: { trigger: "axis" },
+        legend: { top: 4, itemGap: 14 },
+        grid: { left: 58, right: 58, bottom: 62, top: 72 },
+        dataZoom: [{ type: "slider", bottom: 8, height: 18 }],
+        xAxis: { type: "category", data: mm.map((r) => r.year_month) },
+        yAxis: [
+          { type: "value", name: "销量(万辆)", nameGap: 16 },
+          { type: "value", name: "份额(%)", nameGap: 16, min: 15, max: 80 },
+        ],
+        series: [
+          { name: "月度总销量(万辆)", type: "bar", data: mm.map((r) => +(r.total_sales / 10000).toFixed(1)), itemStyle: { color: "rgba(148,163,184,0.35)" } },
+          { name: "新能源渗透率(%)", type: "line", yAxisIndex: 1, smooth: true, data: mm.map((r) => r.nev_penetration_pct), lineStyle: { width: 3, color: "#009e73" }, itemStyle: { color: "#009e73" } },
+          { name: "自主品牌份额(%)", type: "line", yAxisIndex: 1, smooth: true, data: mm.map((r) => r.domestic_share_pct), lineStyle: { width: 2.5, color: "#dc2626" }, itemStyle: { color: "#dc2626" } },
+          { name: "合资品牌份额(%)", type: "line", yAxisIndex: 1, smooth: true, data: mm.map((r) => r.jv_share_pct), lineStyle: { width: 2.2, type: "dashed", color: "#1565c0" }, itemStyle: { color: "#1565c0" } },
+        ],
+      });
+
+      const sea = DATA.seasonality;
+      const c2 = initChart("chartSeason");
+      c2.setOption({
+        tooltip: { trigger: "axis" },
+        legend: { top: 4, itemGap: 16 },
+        grid: { left: 56, right: 56, bottom: 36, top: 68 },
+        xAxis: { type: "category", data: sea.map((r) => r.month_num + "月") },
+        yAxis: [
+          { type: "value", name: "季节指数(100=均)", nameGap: 16, min: 45, max: 140 },
+          { type: "value", name: "新能源渗透%", nameGap: 16, min: 30, max: 65 },
+        ],
+        series: [
+          {
+            name: "季节性销量指数",
+            type: "bar",
+            data: sea.map((r) => ({
+              value: r.seasonal_index_pct,
+              itemStyle: { color: r.seasonal_index_pct >= 115 ? "#dc2626" : (r.seasonal_index_pct <= 80 ? "#2563eb" : "#64748b") },
+            })),
+            label: { show: true, position: "top", formatter: "{c}" },
+          },
+          { name: "平均新能源渗透率(%)", type: "line", yAxisIndex: 1, data: sea.map((r) => r.avg_nev_penetration_pct), lineStyle: { width: 2.8, color: "#009e73" }, itemStyle: { color: "#009e73" } },
+        ],
+      });
+    }
+
+    function renderCityScatter(metricKey) {
+      const labelMap = {
+        bev_share_pct: "纯电动(BEV)销量占比 (%)",
+        phev_reev_in_nev_pct: "插混+增程占新能源内部比重 (%)",
+        nev_penetration_pct: "新能源总渗透率 (%)",
+        sales_weighted_price: "销量加权购车均价 (万元)",
+        avg_discount_pct: "当地平均终端折扣率 (%)",
+      };
+      const zones = ["严寒区", "寒冷区", "温和区", "温暖区"];
+      const c = initChart("chartCityScatter");
+      c.setOption({
+        tooltip: {
+          trigger: "item",
+          formatter: (p) => {
+            const r = p.data.raw;
+            return `<strong>${r.city_name}</strong> (${r.city_tier} · ${r.climate_zone})<br/>
+              1月实测均温：${r.jan_avg_temp_c}℃ | 年严寒天数：${r.days_below_minus10c ?? "-"}天<br/>
+              纯电占比：${r.bev_share_pct}% | 插混+增程占新能源：${r.phev_reev_in_nev_pct}%<br/>
+              新能源总渗透：${r.nev_penetration_pct}% | 购车均价：${r.sales_weighted_price}万<br/>
+              榜首车系：${r.top1_series}`;
+          },
+        },
+        legend: { top: 4, itemGap: 16 },
+        grid: { left: 68, right: 26, bottom: 48, top: 54 },
+        xAxis: { type: "value", name: "1月实测均温(℃)", nameLocation: "middle", nameGap: 28 },
+        yAxis: {
+          type: "value",
+          name: labelMap[metricKey],
+          nameLocation: "middle",
+          nameGap: 46,
+          axisLine: { show: true, onZero: false },
+        },
+        series: zones.map((z) => ({
+          name: z,
+          type: "scatter",
+          itemStyle: { color: CLIMATE_COLORS[z], opacity: 0.85 },
+          symbolSize: (val) => Math.max(10, Math.min(34, Math.sqrt(val[2] / 45))),
+          data: DATA.city_summary.filter((r) => r.climate_zone === z).map((r) => ({
+            value: [r.jan_avg_temp_c, r[metricKey], r.total_local_sales],
+            raw: r,
+          })),
+        })),
+      });
+    }
+
+    function renderSpatialCharts() {
+      renderCityScatter("bev_share_pct");
+      document.getElementById("cityMetricSelect").addEventListener("change", (e) => renderCityScatter(e.target.value));
+
+      const tg = DATA.tier_gradient;
+      const cTier = initChart("chartTierLadder");
+      cTier.setOption({
+        tooltip: { trigger: "axis" },
+        legend: { top: 4, itemGap: 16 },
+        grid: { left: 58, right: 58, bottom: 36, top: 68 },
+        xAxis: { type: "category", data: tg.map((r) => `${r.city_tier}(${r.city_count}城)`) },
+        yAxis: [
+          { type: "value", name: "新能源渗透率(%)", nameGap: 16, min: 0, max: 85 },
+          { type: "value", name: "购车均价(万元)", nameGap: 16, min: 10, max: 26 },
+        ],
+        series: [
+          { name: "新能源总渗透率(%)", type: "bar", barWidth: 38, data: tg.map((r) => r.mean_nev_pct), itemStyle: { color: "#009e73", borderRadius: [6,6,0,0] }, label: { show: true, position: "top", formatter: "{c}%" } },
+          { name: "加权购车均价(万元)", type: "line", yAxisIndex: 1, data: tg.map((r) => r.mean_weighted_price), lineStyle: { width: 3, color: "#dc2626" }, itemStyle: { color: "#dc2626" }, symbolSize: 9, label: { show: true, position: "top", formatter: "{c}万", color: "#dc2626", fontWeight: "bold" } },
+        ],
+      });
+
+      const hb = DATA.home_bias.slice(0, 15).reverse();
+      const cHb = initChart("chartHomeBias");
+      cHb.setOption({
+        tooltip: {
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (ps) => {
+            const r = hb[ps[0].dataIndex];
+            return `<strong>${r.brand_name}</strong>（基地：${r.home_cities}）<br/>
+              主场基地均份额：<strong>${r.home_avg_share_pct}%</strong>（最高 ${r.top_home_city} ${r.top_home_share_pct}%）<br/>
+              全国非基地均份额：${r.away_avg_share_pct}%<br/>
+              主场溢价倍数：<strong>${r.home_bias_multiplier}x</strong>`;
+          },
+        },
+        legend: { top: 4, itemGap: 16 },
+        grid: { left: 98, right: 48, bottom: 36, top: 54 },
+        xAxis: { type: "value", name: "市占率(%)" },
+        yAxis: { type: "category", data: hb.map((r) => r.brand_name) },
+        series: [
+          { name: "全国非基地均份额(%)", type: "bar", data: hb.map((r) => r.away_avg_share_pct), itemStyle: { color: "#94a3b8" } },
+          { name: "本土基地均份额(%)", type: "bar", data: hb.map((r) => r.home_avg_share_pct), itemStyle: { color: "#dc2626" }, label: { show: true, position: "right", formatter: (p) => hb[p.dataIndex].home_bias_multiplier + "x" } },
+        ],
+      });
+
+      // 80 城下拉选择器
+      const picker = document.getElementById("cityPicker");
+      DATA.city_summary.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.city_name;
+        opt.textContent = `${c.city_name}（${c.city_tier} · ${c.climate_zone} · 新能源 ${c.nev_penetration_pct}%）`;
+        picker.appendChild(opt);
+      });
+      function updateCityTable(cname) {
+        const meta = DATA.city_summary.find((x) => x.city_name === cname);
+        document.getElementById("cityMetaSummary").textContent =
+          `1月均温 ${meta.jan_avg_temp_c}℃ | 人均GDP ${meta.gdp_per_capita_10k}万 | 纯电 ${meta.bev_share_pct}% | 插混+增程占新能源 ${meta.phev_reev_in_nev_pct}% | 购车均价 ${meta.sales_weighted_price}万`;
+        const rows = CITY_TOP[cname] || [];
+        document.querySelector("#cityTopTable tbody").innerHTML = rows.map((r) => `
+          <tr>
+            <td>${r.city_rank}</td><td>${r.dcd_brand_name}</td><td><strong>${r.dcd_series_name}</strong></td>
+            <td><span class="badge-tag ${r.energy_type === "传统燃油" ? "ice" : "nev"}">${r.energy_type}</span></td>
+            <td>${r.local_sales.toLocaleString()}</td>
+            <td>${r.guide_min_price ?? "-"}万</td><td>${r.dealer_min_price ?? "-"}万</td>
+            <td>${r.discount_pct != null ? r.discount_pct + "%" : "-"}</td>
+          </tr>
+        `).join("");
+      }
+      picker.addEventListener("change", (e) => updateCityTable(e.target.value));
+      updateCityTable(DATA.city_summary[0].city_name);
+    }
+
+    function renderSeriesExplorer() {
+      const inputs = ["qSearch", "qOrigin", "qEnergy", "qTier", "qCluster", "qMinDisc"];
+      function applyFilters() {
+        const kw = document.getElementById("qSearch").value.trim().toLowerCase();
+        const org = document.getElementById("qOrigin").value;
+        const eng = document.getElementById("qEnergy").value;
+        const tier = document.getElementById("qTier").value;
+        const clu = document.getElementById("qCluster").value;
+        const minD = parseFloat(document.getElementById("qMinDisc").value) || 0;
+
+        CURRENT_FILTERED = DATA.series.filter((r) => {
+          if (kw && !(r.series_name.toLowerCase().includes(kw) || r.brand_name.toLowerCase().includes(kw))) return false;
+          if (org && r.origin_type !== org) return false;
+          if (eng && r.energy_type !== eng) return false;
+          if (tier && r.price_tier !== tier) return false;
+          if (clu && r.cluster_label !== clu) return false;
+          if ((r.avg_discount_pct || 0) < minD) return false;
+          return true;
+        });
+
+        const totSales = CURRENT_FILTERED.reduce((s, r) => s + (r.total_sales_3yr || 0), 0);
+        const avgDisc = CURRENT_FILTERED.length
+          ? (CURRENT_FILTERED.reduce((s, r) => s + (r.avg_discount_pct || 0), 0) / CURRENT_FILTERED.length).toFixed(2)
+          : "-";
+        document.getElementById("filterStatsBar").textContent =
+          `当前命中：${CURRENT_FILTERED.length} / ${DATA.series.length} 款主流车系 | 合计 3 年销量：${(totSales / 10000).toFixed(1)} 万辆 | 平均 80 城终端折扣：${avgDisc}%`;
+
+        const tbody = document.querySelector("#seriesTable tbody");
+        tbody.innerHTML = CURRENT_FILTERED.slice(0, 150).map((r) => `
+          <tr class="clickable" data-sid="${r.dcd_series_id}">
+            <td>${r.brand_name}</td>
+            <td><strong>${r.series_name}</strong></td>
+            <td>${r.origin_type}</td>
+            <td><span class="badge-tag ${r.energy_macro === "新能源" ? "nev" : "ice"}">${r.energy_type}</span></td>
+            <td>${r.guide_price_mid ?? "-"}</td>
+            <td>${(r.total_sales_3yr || 0).toLocaleString()}</td>
+            <td style="color:${(r.avg_discount_pct || 0) >= 15 ? "#dc2626" : "#0f172a"};font-weight:600;">${r.avg_discount_pct ?? 0}%</td>
+            <td>${r.avg_daily_attention ? Math.round(r.avg_daily_attention).toLocaleString() : "-"}</td>
+            <td>${r.attention_conversion_index ?? "-"}</td>
+            <td><strong>${r.competitiveness_score}</strong></td>
+            <td>${r.cluster_label}</td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll("tr.clickable").forEach((tr) => {
+          tr.addEventListener("click", () => openSeriesModal(tr.dataset.sid));
+        });
+      }
+
+      inputs.forEach((id) => document.getElementById(id).addEventListener("input", applyFilters));
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const cols = ["brand_name", "series_name", "origin_type", "energy_type", "price_tier", "guide_price_mid", "total_sales_3yr", "avg_discount_pct", "avg_daily_attention", "attention_conversion_index", "competitiveness_score", "cluster_label"];
+        const header = cols.join(",");
+        const lines = CURRENT_FILTERED.map((r) => cols.map((c) => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","));
+        const blob = new Blob(["\ufeff" + [header, ...lines].join("\n")], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "filtered_china_auto_analytics.csv";
+        a.click();
+      });
+      applyFilters();
+    }
+
+    function openSeriesModal(sid) {
+      const row = DATA.series.find((r) => String(r.dcd_series_id) === String(sid));
+      if (!row) return;
+      document.getElementById("modalTitle").textContent = `${row.brand_name} · ${row.series_name}（37 个月销量与竞争力档案）`;
+      document.getElementById("modalMeta").textContent =
+        `${row.origin_type} | ${row.energy_type} | 指导均价 ${row.guide_price_mid}万 | 80城平均折扣 ${row.avg_discount_pct}% | 综合评分 ${row.competitiveness_score} (${row.competitiveness_grade}) | ${row.cluster_label}`;
+      document.getElementById("seriesModal").classList.add("open");
+      const ts = SERIES_TS[String(sid)] || [];
+      setTimeout(() => {
+        const c = initChart("modalChart");
+        c.setOption({
+          tooltip: { trigger: "axis" },
+          grid: { left: 56, right: 24, bottom: 38, top: 28 },
+          xAxis: { type: "category", data: ts.map((x) => x[0]) },
+          yAxis: { type: "value", name: "月度零售销量(辆)" },
+          series: [{
+            name: "月销量",
+            type: "line",
+            smooth: true,
+            areaStyle: { color: "rgba(0,158,115,0.18)" },
+            lineStyle: { width: 3, color: "#009e73" },
+            itemStyle: { color: "#009e73" },
+            data: ts.map((x) => x[1]),
+          }],
+        });
+      }, 60);
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("seriesModal").classList.remove("open"));
+    document.getElementById("closeImgModalBtn").addEventListener("click", () => document.getElementById("imgModal").classList.remove("open"));
+
+    function renderModelCharts() {
+      const valid = DATA.series.filter((r) => r.avg_daily_attention > 0 && r.avg_monthly_sales > 0);
+      const cF = initChart("chartFunnel");
+      cF.setOption({
+        tooltip: {
+          trigger: "item",
+          formatter: (p) => {
+            const r = p.data.raw;
+            return `<strong>${r.brand_name} ${r.series_name}</strong> (${r.energy_type})<br/>
+              日均关注度：${Math.round(r.avg_daily_attention).toLocaleString()}<br/>
+              月均销量：${Math.round(r.avg_monthly_sales).toLocaleString()} 辆<br/>
+              流量转化指数：${r.attention_conversion_index} | 折扣：${r.avg_discount_pct}%`;
+          },
+        },
+        legend: { top: 4, itemGap: 10 },
+        grid: { left: 76, right: 34, bottom: 52, top: 76 },
+        xAxis: {
+          type: "value",
+          name: "80城平均日均关注度（万）",
+          nameLocation: "middle",
+          nameGap: 30,
+          min: 48,
+          max: 112,
+          axisLabel: { formatter: "{value}万" },
+        },
+        yAxis: {
+          type: "log",
+          name: "月均全国销量（辆，对数）",
+          nameLocation: "middle",
+          nameGap: 56,
+          min: 100,
+        },
+        series: Object.keys(CLUSTER_COLORS).map((cl) => ({
+          name: cl,
+          type: "scatter",
+          itemStyle: { color: CLUSTER_COLORS[cl], opacity: 0.78 },
+          symbolSize: (v) => Math.max(8, Math.min(24, (v[2] || 15) * 0.6)),
+          data: valid.filter((r) => r.cluster_label === cl).map((r) => ({
+            value: [+(r.avg_daily_attention / 10000).toFixed(2), r.avg_monthly_sales, r.guide_price_mid],
+            raw: r,
+          })),
+        })),
+      });
+
+      const cP = initChart("chartPca");
+      const evr = DATA.model_meta.pca_explained_variance_ratio || [0.426, 0.290];
+      cP.setOption({
+        tooltip: {
+          trigger: "item",
+          formatter: (p) => {
+            const r = p.data.raw;
+            return `<strong>${r.brand_name} ${r.series_name}</strong><br/>${r.cluster_label}<br/>3年销量：${r.total_sales_3yr.toLocaleString()} | 均价：${r.guide_price_mid}万 | 折扣：${r.avg_discount_pct}%`;
+          },
+        },
+        legend: { top: 4, itemGap: 10 },
+        grid: { left: 62, right: 26, bottom: 52, top: 76 },
+        xAxis: {
+          type: "value",
+          name: `PC1 (${(evr[0]*100).toFixed(1)}%)`,
+          nameLocation: "middle",
+          nameGap: 30,
+          axisLine: { show: true, onZero: false },
+        },
+        yAxis: {
+          type: "value",
+          name: `PC2 (${(evr[1]*100).toFixed(1)}%)`,
+          nameLocation: "middle",
+          nameGap: 42,
+          axisLine: { show: true, onZero: false },
+        },
+        series: Object.keys(CLUSTER_COLORS).map((cl) => ({
+          name: cl,
+          type: "scatter",
+          itemStyle: { color: CLUSTER_COLORS[cl], opacity: 0.78 },
+          symbolSize: 9,
+          data: DATA.series.filter((r) => r.cluster_label === cl).map((r) => ({
+            value: [r.pca_1, r.pca_2],
+            raw: r,
+          })),
+        })),
+      });
+
+      document.querySelector("#clusterTable tbody").innerHTML = (DATA.model_meta.cluster_summary || []).map((r) => `
+        <tr>
+          <td><strong>${r.cluster_label}</strong></td>
+          <td>${r.n}</td>
+          <td>${Math.round(r.med_sales).toLocaleString()}</td>
+          <td>${Number(r.med_price).toFixed(1)}</td>
+          <td>${Number(r.med_discount_pct).toFixed(2)}%</td>
+          <td>${Math.round(r.med_attention).toLocaleString()}</td>
+          <td><strong>${Number(r.med_score).toFixed(1)}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderFiguresAndTests() {
+      document.querySelector("#hypTable tbody").innerHTML = DATA.hypothesis_tests.map((r) => `
+        <tr>
+          <td><strong>${r.test_name}</strong></td><td>${r.method}</td>
+          <td>${r.group_a}</td><td>${r.group_b}</td>
+          <td>${r.statistic}</td><td>${r.p_value}</td><td>${r.effect_size}</td>
+          <td style="font-weight:700;color:${String(r.significance).includes("*") ? "#dc2626" : "#64748b"};">${r.significance}</td>
+        </tr>
+      `).join("");
+
+      const olsItems = Object.values(DATA.ols || {});
+      document.getElementById("olsGrid").innerHTML = olsItems.map((m) => `
+        <div class="insight blue">
+          <h3>${m.target_label}（n=${m.n_cities}城）</h3>
+          <p><strong>R² = ${m.r2}（Adj R² = ${m.adj_r2}）</strong><br/>` +
+          m.coefficients.filter((c) => c.feature !== "intercept").map((c) => `${c.feature}: β=${c.coef} (t=${c.t_stat}, p=${c.p_value})`).join("<br/>") +
+          `</p></div>
+      `).join("");
+
+      document.getElementById("figGrid").innerHTML = DATA.pub_figures.map((fn) => `
+        <div class="fig-card">
+          <img src="/api/figures/${fn}" alt="${fn}" loading="lazy" onclick="openImgModal('${fn}')" />
+          <div class="fig-bar">
+            <span><strong>${fn}</strong></span>
+            <a class="dl-link" href="/api/figures/${fn}" download="${fn}">下载 300 DPI 原图</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.openImgModal = function(fn) {
+      document.getElementById("imgModalTitle").textContent = fn + "（300 DPI 论文发表级原图）";
+      document.getElementById("imgModalEl").src = "/api/figures/" + fn;
+      document.getElementById("imgModal").classList.add("open");
+    };
+
+    function renderR2Downloads() {
+      document.getElementById("r2List").innerHTML = DATA.r2_downloads.map((item) => `
+        <div class="dl-item">
+          <div>
+            <strong>${item.filename} <span style="color:#005f99;">(${item.size_label})</span></strong>
+            <span>${item.description}</span>
+          </div>
+          <a class="dl-link" href="/api/download/${item.filename}">下载</a>
+        </div>
+      `).join("");
+    }
+
+    boot();
+  </script>
+</body>
+</html>

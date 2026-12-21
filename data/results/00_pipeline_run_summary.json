@@ -1,0 +1,30 @@
+{
+  "elapsed_seconds": 9.45,
+  "total_fact_records": 174114,
+  "cities_covered": 80,
+  "mainstream_series_count": 518,
+  "hypothesis_tests_count": 8,
+  "bev_ols_r2": 0.3149,
+  "price_tier_ols_r2": 0.6045,
+  "home_bias_median_multiplier": 2.04,
+  "home_bias_wilcoxon_p": 9.0549e-09,
+  "kmeans_silhouette": 0.2673,
+  "publication_figures": [
+    "fig01_monthly_evolution_facet.png",
+    "fig02_climate_temp_ev_regression.png",
+    "fig03_price_war_violin_box.png",
+    "fig04_distribution_hist_kde.png",
+    "fig05_brand_benchmark_lollipop.png",
+    "fig06_attention_vs_sales_funnel.png",
+    "fig07_price_tier_and_corr_heatmap.png",
+    "fig08_kmeans_pca_quadrants.png",
+    "fig09_seasonality_calendar_index.png",
+    "fig10_home_bias_and_city_tier.png"
+  ],
+  "interactive_figures": [
+    "interactive_01_monthly_evolution.html",
+    "interactive_02_city_climate_ev.html",
+    "interactive_03_series_quadrant_explorer.html",
+    "interactive_04_brand_strategy_map.html"
+  ]
+}

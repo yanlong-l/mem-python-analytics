@@ -1,0 +1,9 @@
+﻿test_name,method,metric,group_a,group_b,statistic,p_value,effect_size,significance
+H1a: 实测冬季1月均温 vs 城市纯电动(BEV)渗透率相关性,Spearman Correlation,jan_avg_temp_c ~ bev_share_pct,80城1月均温 [-18.3℃ ~ 21.0℃],纯电占比 [5.3% ~ 72.0%],0.3709,0.00070633,0.1376,*** (p<0.001)
+H1b: 严寒区 vs 温暖区 纯电动(BEV)渗透率,Mann-Whitney U,bev_share_pct,"严寒区 (n=7, med=21.76)","温暖区 (n=20, med=46.12)",2.0,9.0087e-06,-0.9714,*** (p<0.001)
+H2: 严寒区 vs 温暖区 插混+增程占新能源内部比重,Mann-Whitney U,phev_reev_in_nev_pct,"严寒区 (n=7, med=61.46)","温暖区 (n=20, med=27.91)",140.0,2.2522e-06,1.0,*** (p<0.001)
+H2c: 城市人均GDP vs 销量加权购车均价相关性（消费阶梯）,Spearman Correlation,gdp_per_capita_10k ~ sales_weighted_price,80城人均GDP [3.4~20.6万],购车均价 [10.4~24.5万],0.5995,4.2083e-09,0.3594,*** (p<0.001)
+H3: 限牌城市 vs 非限牌城市 新能源渗透率,Mann-Whitney U,nev_penetration_pct,"限牌城 (n=8, med=69.37)","非限牌城 (n=72, med=66.80)",374.0,0.17355,0.2986,ns (不显著)
+H4: 合资燃油 vs 自主新能源 终端平均折扣率(%),Mann-Whitney U,avg_discount_pct,"合资燃油 (n=115, med=20.63)","自主新能源 (n=261, med=0.34)",23927.0,5.9926e-21,0.5943,*** (p<0.001)
+H5: 终端折扣深度 vs 销量成长动能相关性（价格战弹性检验）,Spearman Correlation,avg_discount_pct ~ sales_momentum_ratio,"主流车系 (n=518, 折扣中位=4.5%)",销量动能中位=-0.44,0.1892,1.4633e-05,0.0358,*** (p<0.001)
+H6: 五大能源路线 线上关注→销量转化效率多组差异,Kruskal-Wallis H,attention_conversion_index,"纯电动(n=153,med=44.3) | 插电混动(n=85,med=39.5) | 增程式(n=26,med=56.4)","油电混动(n=6,med=21.8) | 传统燃油(n=201,med=35.6)",5.85,0.21067,0.004,ns (不显著)

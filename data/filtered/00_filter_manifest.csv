@@ -1,0 +1,6 @@
+﻿filter_key,output_csv,source_table,input_rows,output_rows,retention_pct,business_rule
+mainstream_series,01_mainstream_series_3yr_panel.csv,series_market_profile,792,518,65.4,"total_sales_3yr >= 10,000 AND active_months >= 6（主流在售车系核心基准）"
+cold_vs_warm_cities,02_severe_cold_vs_warm_city_sales.csv,city_spatiotemporal_panel,16152,5177,32.05,"climate_zone in ('严寒区', '温暖区') AND local_sales > 0（南北极端温差能源渗透对照样本）"
+deep_price_war,03_deep_price_war_discount_models.csv,01_mainstream_series_3yr_panel,518,112,21.62,"avg_discount_rate >= 15% AND total_sales_3yr >= 20,000（深度价格战降价求量队列）"
+high_attn_low_conv,04_high_attention_low_conversion_models.csv,01_mainstream_series_3yr_panel,471,14,2.97,"avg_daily_attention >= P70 (763,926) AND conversion_index <= P30 (23.6)"
+plate_restricted_cities,05_plate_restricted_megacities_sales.csv,city_spatiotemporal_panel,16152,1818,11.26,plate_restricted == True AND local_sales >= 20（8大限牌城市政策约束样本）

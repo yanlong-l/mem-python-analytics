@@ -1,0 +1,6 @@
+﻿city_tier,city_count,avg_gdp_per_capita,mean_nev_pct,mean_bev_pct,mean_phev_reev_in_nev_pct,mean_ice_pct,mean_domestic_pct,mean_mid_high_price_pct,mean_weighted_price,mean_discount_pct
+一线,4,18.65,69.98,49.69,29.08,28.92,73.98,49.08,22.81,9.19
+新一线,15,13.23,66.49,45.86,31.26,32.3,72.62,41.36,20.18,8.94
+二线,26,11.61,66.3,44.01,34.18,32.71,72.14,38.44,19.36,9.27
+三线,21,9.58,66.48,46.44,31.25,32.71,74.1,30.25,17.38,9.27
+四五线,14,6.86,66.25,47.49,31.6,33.1,74.15,22.25,14.65,9.71

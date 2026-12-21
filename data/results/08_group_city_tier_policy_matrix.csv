@@ -1,0 +1,8 @@
+﻿city_tier,plate_restricted,city_count,mean_nev_pct,mean_bev_pct,mean_domestic_pct,mean_mid_high_price_pct,mean_weighted_price,mean_discount_pct
+一线,True,4,69.98,49.69,73.98,49.08,22.81,9.19
+三线,False,21,66.48,46.44,74.1,30.25,17.38,9.27
+二线,False,24,65.94,43.34,71.8,38.88,19.46,9.37
+二线,True,2,70.61,52.12,76.31,33.2,18.2,8.15
+四五线,False,14,66.25,47.49,74.15,22.25,14.65,9.71
+新一线,False,13,66.08,46.42,72.63,41.77,20.25,8.9
+新一线,True,2,69.1,42.24,72.6,38.66,19.74,9.16

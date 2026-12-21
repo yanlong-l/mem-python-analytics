@@ -1,0 +1,146 @@
+{
+  "bev_share_pct": {
+    "target_label": "城市纯电动(BEV)渗透率(%)",
+    "n_cities": 80,
+    "r2": 0.3149,
+    "adj_r2": 0.2879,
+    "coefficients": [
+      {
+        "feature": "intercept",
+        "coef": 42.6592,
+        "std_err": 3.3459,
+        "t_stat": 12.75,
+        "p_value": 0.0
+      },
+      {
+        "feature": "jan_avg_temp_c",
+        "coef": 0.8162,
+        "std_err": 0.1447,
+        "t_stat": 5.641,
+        "p_value": 2.7595e-07
+      },
+      {
+        "feature": "gdp_pc",
+        "coef": 0.0668,
+        "std_err": 0.3027,
+        "t_stat": 0.221,
+        "p_value": 0.82588
+      },
+      {
+        "feature": "plate_flag",
+        "coef": -1.7723,
+        "std_err": 4.2452,
+        "t_stat": -0.417,
+        "p_value": 0.6775
+      }
+    ]
+  },
+  "phev_reev_in_nev_pct": {
+    "target_label": "新能源内部插混+增程占比(%)",
+    "n_cities": 80,
+    "r2": 0.3934,
+    "adj_r2": 0.3694,
+    "coefficients": [
+      {
+        "feature": "intercept",
+        "coef": 37.0674,
+        "std_err": 3.6316,
+        "t_stat": 10.207,
+        "p_value": 6.6613e-16
+      },
+      {
+        "feature": "jan_avg_temp_c",
+        "coef": -1.0453,
+        "std_err": 0.1571,
+        "t_stat": -6.656,
+        "p_value": 3.8811e-09
+      },
+      {
+        "feature": "gdp_pc",
+        "coef": -0.1805,
+        "std_err": 0.3285,
+        "t_stat": -0.549,
+        "p_value": 0.58435
+      },
+      {
+        "feature": "plate_flag",
+        "coef": 4.8713,
+        "std_err": 4.6078,
+        "t_stat": 1.057,
+        "p_value": 0.29377
+      }
+    ]
+  },
+  "sales_weighted_price": {
+    "target_label": "城市销量加权购车均价(万元)",
+    "n_cities": 80,
+    "r2": 0.6045,
+    "adj_r2": 0.5889,
+    "coefficients": [
+      {
+        "feature": "intercept",
+        "coef": 12.5201,
+        "std_err": 0.6134,
+        "t_stat": 20.412,
+        "p_value": 0.0
+      },
+      {
+        "feature": "gdp_pc",
+        "coef": 0.1437,
+        "std_err": 0.0591,
+        "t_stat": 2.433,
+        "p_value": 0.017342
+      },
+      {
+        "feature": "tier_score",
+        "coef": 1.6154,
+        "std_err": 0.2462,
+        "t_stat": 6.561,
+        "p_value": 5.8196e-09
+      },
+      {
+        "feature": "plate_flag",
+        "coef": -0.6361,
+        "std_err": 0.7562,
+        "t_stat": -0.841,
+        "p_value": 0.40288
+      }
+    ]
+  },
+  "nev_penetration_pct": {
+    "target_label": "城市新能源总渗透率(%)",
+    "n_cities": 80,
+    "r2": 0.0909,
+    "adj_r2": 0.055,
+    "coefficients": [
+      {
+        "feature": "intercept",
+        "coef": 64.5448,
+        "std_err": 2.5907,
+        "t_stat": 24.914,
+        "p_value": 0.0
+      },
+      {
+        "feature": "jan_avg_temp_c",
+        "coef": 0.2564,
+        "std_err": 0.112,
+        "t_stat": 2.289,
+        "p_value": 0.024887
+      },
+      {
+        "feature": "gdp_pc",
+        "coef": 0.0892,
+        "std_err": 0.2344,
+        "t_stat": 0.381,
+        "p_value": 0.70451
+      },
+      {
+        "feature": "plate_flag",
+        "coef": 1.9901,
+        "std_err": 3.287,
+        "t_stat": 0.605,
+        "p_value": 0.5467
+      }
+    ]
+  }
+}

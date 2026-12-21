@@ -1,0 +1,10 @@
+[project]
+name = "mem-python-analytics"
+version = "0.1.0"
+description = "中国汽车市场质量可靠性、万车投诉率与售后响应效能实证分析系统（BUAA MEM Python数据分析课程大作业）"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

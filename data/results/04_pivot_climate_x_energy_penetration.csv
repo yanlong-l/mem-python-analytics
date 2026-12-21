@@ -1,0 +1,5 @@
+﻿climate_zone,city_count,avg_jan_temp_c,mean_nev_pct,mean_bev_pct,mean_phev_reev_in_nev_pct,mean_ice_pct,mean_discount_pct
+严寒区,7,-14.88,57.03,23.03,60.32,42.24,10.48
+寒冷区,19,-3.43,66.61,41.95,37.45,32.44,9.4
+温和区,34,4.62,68.47,51.01,26.33,30.63,9.5
+温暖区,20,13.73,66.6,48.93,27.18,32.39,8.37

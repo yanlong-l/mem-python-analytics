@@ -1,0 +1,14 @@
+﻿所属数据表,字段名,类型,业务含义与计算口径,数据来源
+monthly_sales,year_month,文本,零售统计年月（2023-10 至 2026-10，共 37 个月）,懂车帝公开榜单API
+monthly_sales,sales_count,整数,该车系当月全国零售销量（辆）,懂车帝公开榜单API
+monthly_sales,guide_min/max_price,浮点,官方指导价最低/最高区间（万元）,懂车帝公开榜单API
+city_sales,local_sales,整数,该车系在指定城市的当期本地零售销量（辆）,懂车帝80城本地销量API
+city_sales,dealer_min_price,浮点,该城市当地经销商真实终端起售价（万元）,懂车帝80城本地销量API
+city_sales,discount_rate,浮点,终端折扣率 = (官方指导最低价 - 当地终端最低价) / 指导最低价,特征工程派生
+city_attentions,daily_attention,整数,该车系在指定城市的线上日均关注度指数（平台流量热度）,懂车帝80城关注度API
+city_climate_daily,temp_mean_c / temp_min_c,浮点,城市逐日实测平均气温与最低气温（℃，2023-10~2026-10）,Open-Meteo官方历史气象API
+city_profiles,days_below_minus10c,浮点,年均日最低温 <= -10℃ 的严寒天数（天/年）,Open-Meteo逐日聚合
+city_profiles,gdp_per_capita_10k,浮点,城市人均 GDP（万元/人）,公开城市统计公报
+city_profiles,local_oem_brands,文本,该城市拥有的整车制造总部/核心生产基地品牌清单,公开车企产能分布整理
+series_profile,attention_conversion_index,浮点,"流量转化效率指数 = 月均全国销量 / (80城平均日均关注度 / 10,000)",特征工程派生
+series_profile,competitiveness_score,浮点,车型综合市场竞争力评分（0~100分，销量35%+转化25%+稳价20%+城市覆盖20%）,综合评分卡算法

@@ -1,0 +1,99 @@
+{
+  "k": 4,
+  "silhouette_score": 0.2673,
+  "k_selection_curve": [
+    {
+      "k": 2,
+      "silhouette": 0.3027,
+      "inertia": 1433.4
+    },
+    {
+      "k": 3,
+      "silhouette": 0.2457,
+      "inertia": 1159.3
+    },
+    {
+      "k": 4,
+      "silhouette": 0.2673,
+      "inertia": 926.0
+    },
+    {
+      "k": 5,
+      "silhouette": 0.2635,
+      "inertia": 810.0
+    },
+    {
+      "k": 6,
+      "silhouette": 0.2613,
+      "inertia": 727.6
+    }
+  ],
+  "pca_explained_variance_ratio": [
+    0.4259,
+    0.2904
+  ],
+  "pca_loadings": {
+    "log_sales": [
+      0.6675,
+      -0.1317
+    ],
+    "log_attention": [
+      0.6386,
+      0.351
+    ],
+    "discount_pct": [
+      0.3827,
+      -0.3861
+    ],
+    "log_price": [
+      0.0137,
+      0.8428
+    ]
+  },
+  "cluster_summary": [
+    {
+      "cluster_id": 0,
+      "n": 129,
+      "med_sales": 245152.0,
+      "med_price": 15.889999999999999,
+      "med_discount_pct": 7.21,
+      "med_attention": 847970.3875,
+      "med_conversion": 96.74041758277056,
+      "med_score": 74.01,
+      "cluster_label": "Q1·国民走量标杆爆款群"
+    },
+    {
+      "cluster_id": 1,
+      "n": 173,
+      "med_sales": 41829.0,
+      "med_price": 10.84,
+      "med_discount_pct": 0.18,
+      "med_attention": 595596.2620289854,
+      "med_conversion": 31.63765585666108,
+      "med_score": 43.62,
+      "cluster_label": "Q4·经济长尾细分观察群"
+    },
+    {
+      "cluster_id": 2,
+      "n": 130,
+      "med_sales": 25426.0,
+      "med_price": 26.365000000000002,
+      "med_discount_pct": 0.0,
+      "med_attention": 655790.0,
+      "med_conversion": 21.58522047745507,
+      "med_score": 36.015,
+      "cluster_label": "Q2·中高端溢价稳价群"
+    },
+    {
+      "cluster_id": 3,
+      "n": 86,
+      "med_sales": 68125.5,
+      "med_price": 13.315,
+      "med_discount_pct": 26.310000000000002,
+      "med_attention": 659485.5,
+      "med_conversion": 34.34559334749901,
+      "med_score": 39.96,
+      "cluster_label": "Q3·以价换量深折防守群"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "orm_table_counts": {
+    "brands": 483,
+    "car_series": 4109,
+    "city_profiles": 80,
+    "city_climate_daily": 90160,
+    "monthly_sales": 19802,
+    "city_sales": 16152,
+    "city_attentions": 48000,
+    "defect_taxonomy": 282,
+    "complaints": 1050,
+    "complaint_defects": 1288,
+    "crawl_audit_logs": 8
+  },
+  "total_fact_records": 174114,
+  "city_climate_daily_rows": 90160,
+  "monthly_sales": {
+    "rows": 19802,
+    "cols": 22,
+    "memory_mb": 16.44,
+    "month_min": "2023-10",
+    "month_max": "2026-10",
+    "unique_months": 37,
+    "unique_series": 792,
+    "unique_brands": 110,
+    "total_sales_volume": 65437184,
+    "series_fk_match_rate_pct": 97.95,
+    "volume_match_rate_pct": 98.37
+  },
+  "city_sales": {
+    "rows": 16152,
+    "cols": 33,
+    "unique_cities": 80,
+    "unique_series": 587,
+    "total_local_sales": 990902
+  },
+  "city_attentions": {
+    "rows": 48000,
+    "cols": 21,
+    "unique_cities": 80,
+    "unique_series": 925
+  }
+}

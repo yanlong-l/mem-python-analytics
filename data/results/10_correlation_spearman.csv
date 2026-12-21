@@ -1,0 +1,10 @@
+﻿,total_sales_3yr,guide_price_mid,avg_discount_pct,avg_daily_attention,attention_conversion_index,sales_momentum_ratio,sales_volatility_cv,sales_weighted_temp_c,tier1_sales_share
+total_sales_3yr,1.0,-0.1509,0.3408,0.5795,0.8723,0.2133,-0.5048,0.0031,-0.081
+guide_price_mid,-0.1509,1.0,-0.1411,0.2479,-0.2006,0.0335,0.0461,0.1064,0.4537
+avg_discount_pct,0.3408,-0.1411,1.0,0.2232,0.2248,0.1892,-0.3731,-0.2158,-0.2095
+avg_daily_attention,0.5795,0.2479,0.2232,1.0,0.5499,0.389,-0.4779,0.0579,0.0871
+attention_conversion_index,0.8723,-0.2006,0.2248,0.5499,1.0,0.3087,-0.5515,-0.0001,-0.1127
+sales_momentum_ratio,0.2133,0.0335,0.1892,0.389,0.3087,1.0,-0.5654,0.0068,0.0391
+sales_volatility_cv,-0.5048,0.0461,-0.3731,-0.4779,-0.5515,-0.5654,1.0,0.1282,0.0515
+sales_weighted_temp_c,0.0031,0.1064,-0.2158,0.0579,-0.0001,0.0068,0.1282,1.0,0.2274
+tier1_sales_share,-0.081,0.4537,-0.2095,0.0871,-0.1127,0.0391,0.0515,0.2274,1.0

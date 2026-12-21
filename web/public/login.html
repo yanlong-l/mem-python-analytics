@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>评审访问验证 | 中国乘用车市场时空实证分析平台</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: rgba(15, 23, 42, 0.88);
+      --border: rgba(148, 163, 184, 0.22);
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 78%, rgba(14, 165, 233, 0.18), transparent 44%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 22px;
+      line-height: 1.38;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .stat {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 15px; color: #f8fafc; }
+    .stat span { font-size: 11px; color: var(--muted); }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="password"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    button:hover { opacity: 0.94; }
+    button:active { transform: scale(0.99); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .error {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--danger);
+      min-height: 20px;
+    }
+    .footer-note {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">🔒 BUAA MEM · 《Python数据分析与应用》课程大作业</div>
+    <h1>中国乘用车市场时空演变、价格战与本土主场效应实证平台</h1>
+    <p class="subtitle">
+      本站点部署于 Cloudflare Workers + R2，采用服务端密钥鉴权保护，全部交互数据、300 DPI 发表级图表及原始数据库均需验证密钥后方可访问。
+    </p>
+    <div class="stats-row">
+      <div class="stat"><strong>18.1万+</strong><span>三源实测数据行</span></div>
+      <div class="stat"><strong>80 城</strong><span>一线至五线全覆盖</span></div>
+      <div class="stat"><strong>37 个月</strong><span>2023-10~2026-10</span></div>
+    </div>
+    <form id="loginForm">
+      <label for="accessKey">评审访问密钥</label>
+      <input id="accessKey" type="password" placeholder="请输入邮件中附带的访问密钥" autocomplete="current-password" required autofocus />
+      <button id="submitBtn" type="submit">验证密钥并进入分析平台 →</button>
+      <div id="errMsg" class="error"></div>
+    </form>
+    <p class="footer-note">
+      提示：密钥验证通过后将在当前浏览器保持 7 天加密会话（HttpOnly + Secure + HMAC-SHA256）。如忘记密钥请联系组长获取。
+    </p>
+  </main>
+  <script>
+    const form = document.getElementById("loginForm");
+    const input = document.getElementById("accessKey");
+    const btn = document.getElementById("submitBtn");
+    const errMsg = document.getElementById("errMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errMsg.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "正在服务端校验密钥...";
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ key: input.value.trim() }),
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          window.location.href = "/";
+        } else {
+          errMsg.textContent = data.error || "访问密钥错误";
+          btn.disabled = false;
+          btn.textContent = "验证密钥并进入分析平台 →";
+          input.select();
+        }
+      } catch {
+        errMsg.textContent = "网络连接异常，请稍后重试";
+        btn.disabled = false;
+        btn.textContent = "验证密钥并进入分析平台 →";
+      }
+    });
+  </script>
+</body>
+</html>
